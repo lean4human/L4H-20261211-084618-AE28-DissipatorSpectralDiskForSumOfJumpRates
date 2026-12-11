@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-084618-AE28-DissipatorSpectralDiskForSumOfJumpRates",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "On the complex matrix space $M_N(\\mathbb C)$, define the purely dissipative GKLS generator by\n$$\n\\mathcal L(X)=\\sum_{k=1}^{m}\\gamma_k\n\\left(L_k X L_k^\\dagger-\\frac{1}{2}\\left(L_k^\\dagger L_k X+X L_k^\\dagger L_k\\right)\\right).\n$$\n\nThe conjecture asserts that the spectrum of $\\mathcal L/\\nu_{\\mathrm{q},1}$ lies in the closed disk of radius one centered at minus one. In eigenpair form, for every $\\lambda\\in\\mathbb C$ and every nonzero $X\\in M_N(\\mathbb C)$ satisfying $\\mathcal L(X)=\\lambda X$, the assertion is\n$$\n\\left|1+\\frac{\\lambda}{\\nu_{\\mathrm{q},1}}\\right|\\le 1.\n$$",
+          "title": "Spectral disk conjecture for purely dissipative generators scaled by the sum of jump rates",
+          "value": "The conjecture proposes a spectral enclosure for every finite-dimensional purely dissipative generator in canonical form. The sum of the jump rates gives its scale without requiring the eigenvalues."
+        },
+        "zh": {
+          "statement": "在复矩阵空间 $M_N(\\mathbb C)$ 上定义纯耗散 GKLS 生成元\n$$\n\\mathcal L(X)=\\sum_{k=1}^{m}\\gamma_k\n\\left(L_k X L_k^\\dagger-\\frac{1}{2}\\left(L_k^\\dagger L_k X+X L_k^\\dagger L_k\\right)\\right).\n$$\n\n猜想断言，$\\mathcal L/\\nu_{\\mathrm{q},1}$ 的谱包含在以负一为圆心、半径为一的闭圆盘内。具体地，对每个 $\\lambda\\in\\mathbb C$ 和每个满足 $\\mathcal L(X)=\\lambda X$ 的非零矩阵 $X\\in M_N(\\mathbb C)$，都有\n$$\n\\left|1+\\frac{\\lambda}{\\nu_{\\mathrm{q},1}}\\right|\\le 1.\n$$",
+          "title": "以跃迁速率之和缩放的纯耗散生成元谱圆盘猜想",
+          "value": "该猜想为任意标准形式的有限维纯耗散生成元提出一个谱围限。缩放尺度由跃迁速率求和得到，无需求出生成元的特征值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dariusz Chruściński",
+          "Sergey Denisov",
+          "Wojciech Tarnowski",
+          "Karol Życzkowski"
+        ],
+        "locator": "Section Four, page fourteen, Conjecture One, using the canonical form and scale in Equations Fifty-Eight and Fifty-Nine. The closed-disk inequality is given on page thirteen in Equation Fifty-Six.",
+        "path": "README.md",
+        "prior_credit": "Dariusz Chruściński, Sergey Denisov, Wojciech Tarnowski, and Karol Życzkowski posed this conjecture in their 2025 preprint.",
+        "revision": "41ac0c6fdea8c64293afc3728a3fca575cf9ec8f",
+        "sha256": "c7a7728012be97c383670619b34590018d97420d0bea6028609afd3ff8f7a43f"
+      },
+      "state": "preparing",
+      "target_digest": "12b20b5de19b8ae7250b0872e4f7ea1e646878ed54a50027c1ef882d0ece57db"
+    }
+  }
 }
