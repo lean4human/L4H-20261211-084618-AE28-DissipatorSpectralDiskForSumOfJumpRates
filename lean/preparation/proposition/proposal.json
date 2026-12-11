@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N$ be a positive integer and $m$ a nonnegative integer. For each $1\\le k\\le m$, let $\\gamma_k\\ge 0$ be a real rate and $L_k\\in M_N(\\mathbb C)$ a jump matrix.",
+      "id": "finite-data",
+      "lean_fragment": "  ∀ (N m : ℕ) (gamma : Fin m → ℝ)\n    (jump : Fin m → Matrix (Fin N) (Fin N) ℂ),\n    0 < N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $1\\le k\\le m$, let $\\gamma_k\\ge 0$ be a real rate and $L_k\\in M_N(\\mathbb C)$ a jump matrix.",
+      "id": "nonnegative-rates",
+      "lean_fragment": "    (∀ k, 0 ≤ gamma k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require $\\operatorname{Tr}(L_k)=0$ for every $k$",
+      "id": "traceless-jumps",
+      "lean_fragment": "    (∀ k, Matrix.trace (jump k) = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\operatorname{Tr}(L_j^\\dagger L_k)=\\delta_{jk}$ for all $j,k$, where $\\delta_{jk}$ is the Kronecker delta and $\\dagger$ denotes conjugate transpose.",
+      "id": "orthonormal-jumps",
+      "lean_fragment": "    (∀ j k, Matrix.trace (Matrix.conjTranspose (jump j) * jump k) =\n      (if j = k then 1 else 0)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $\\nu_{\\mathrm{q},1}=\\sum_{k=1}^{m}\\gamma_k$ and assume $\\nu_{\\mathrm{q},1}>0$.",
+      "id": "positive-sum-scale",
+      "lean_fragment": "    let scale : ℝ := Finset.sum Finset.univ gamma\n    0 < scale →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On the complex matrix space $M_N(\\mathbb C)$, define the purely dissipative GKLS generator by\n$$\n\\mathcal L(X)=\\sum_{k=1}^{m}\\gamma_k\n\\left(L_k X L_k^\\dagger-\\frac{1}{2}\\left(L_k^\\dagger L_k X+X L_k^\\dagger L_k\\right)\\right).\n$$",
+      "id": "dissipative-generator",
+      "lean_fragment": "    let generator : Matrix (Fin N) (Fin N) ℂ → Matrix (Fin N) (Fin N) ℂ :=\n      fun X =>\n        Finset.sum Finset.univ (fun k : Fin m =>\n          let L := jump k\n          let Ldagger := Matrix.conjTranspose L\n          (gamma k : ℂ) •\n            (L * X * Ldagger - (1 / 2 : ℂ) •\n              (Ldagger * L * X + X * (Ldagger * L))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that the spectrum of $\\mathcal L/\\nu_{\\mathrm{q},1}$ lies in the closed disk of radius one centered at minus one. In eigenpair form, for every $\\lambda\\in\\mathbb C$ and every nonzero $X\\in M_N(\\mathbb C)$ satisfying $\\mathcal L(X)=\\lambda X$, the assertion is",
+      "id": "full-eigenpairs",
+      "lean_fragment": "    ∀ (lam : ℂ) (X : Matrix (Fin N) (Fin N) ℂ),\n      X ≠ 0 → generator X = lam • X →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that the spectrum of $\\mathcal L/\\nu_{\\mathrm{q},1}$ lies in the closed disk of radius one centered at minus one. In eigenpair form, for every $\\lambda\\in\\mathbb C$ and every nonzero $X\\in M_N(\\mathbb C)$ satisfying $\\mathcal L(X)=\\lambda X$, the assertion is\n$$\n\\left|1+\\frac{\\lambda}{\\nu_{\\mathrm{q},1}}\\right|\\le 1.\n$$",
+      "id": "closed-disk",
+      "lean_fragment": "        ‖1 + lam / (scale : ℂ)‖ ≤ 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-41ac0c6fdea8c64293afc3728a3fca575cf9ec8f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the full spectral inclusion through every complex eigenpair of a finite dimensional purely dissipative generator. It uses the sum of the rates and includes the boundary of the disk.",
+      "credit": "Dariusz Chruściński, Sergey Denisov, Wojciech Tarnowski and Karol Życzkowski posed Conjecture One in their 2025 preprint Spectral Delineation of Markov Generators: Classical vs Quantum.",
+      "motivation": "The smallest scale that confines the spectrum generally requires knowing every eigenvalue. This conjecture asks whether the sum of canonical jump rates gives a sufficient scale that can be read from the generator.",
+      "statement": "On the complex matrix space $M_N(\\mathbb C)$, define the purely dissipative GKLS generator by\n$$\n\\mathcal L(X)=\\sum_{k=1}^{m}\\gamma_k\n\\left(L_k X L_k^\\dagger-\\frac{1}{2}\\left(L_k^\\dagger L_k X+X L_k^\\dagger L_k\\right)\\right).\n$$\n\nThe conjecture asserts that the spectrum of $\\mathcal L/\\nu_{\\mathrm{q},1}$ lies in the closed disk of radius one centered at minus one. In eigenpair form, for every $\\lambda\\in\\mathbb C$ and every nonzero $X\\in M_N(\\mathbb C)$ satisfying $\\mathcal L(X)=\\lambda X$, the assertion is\n$$\n\\left|1+\\frac{\\lambda}{\\nu_{\\mathrm{q},1}}\\right|\\le 1.\n$$",
+      "title": "Spectral disk conjecture for purely dissipative generators scaled by the sum of jump rates"
+    },
+    "zh": {
+      "contribution": "冻结命题用有限维纯耗散生成元的所有复特征对表述谱包含关系。它用跃迁速率之和作缩放尺度，并纳入圆盘边界。",
+      "credit": "Dariusz Chruściński、Sergey Denisov、Wojciech Tarnowski 和 Karol Życzkowski 在二零二五年发布的预印本《马尔可夫生成元的谱围限：经典与量子》中提出猜想一。",
+      "motivation": "求出使谱落入指定圆盘的最小缩放尺度通常需要知道全部特征值。这个猜想问，能否直接用标准形式中的跃迁速率总和得到足以保证谱围限的尺度。",
+      "statement": "在复矩阵空间 $M_N(\\mathbb C)$ 上定义纯耗散 GKLS 生成元\n$$\n\\mathcal L(X)=\\sum_{k=1}^{m}\\gamma_k\n\\left(L_k X L_k^\\dagger-\\frac{1}{2}\\left(L_k^\\dagger L_k X+X L_k^\\dagger L_k\\right)\\right).\n$$\n\n猜想断言，$\\mathcal L/\\nu_{\\mathrm{q},1}$ 的谱包含在以负一为圆心、半径为一的闭圆盘内。具体地，对每个 $\\lambda\\in\\mathbb C$ 和每个满足 $\\mathcal L(X)=\\lambda X$ 的非零矩阵 $X\\in M_N(\\mathbb C)$，都有\n$$\n\\left|1+\\frac{\\lambda}{\\nu_{\\mathrm{q},1}}\\right|\\le 1.\n$$",
+      "title": "以跃迁速率之和缩放的纯耗散生成元谱圆盘猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-084618-AE28-DissipatorSpectralDiskForSumOfJumpRates",
+  "review_scope": {
+    "boundary_cases": "A zero rate contributes nothing. A zero total rate has no reciprocal for the proposed rescaling. The zero eigenvalue is included at equality, and the zero eigenmatrix is excluded.",
+    "correspondence": {
+      "conclusion": "The spectrum after division by the first scale belongs to the closed unit disk centered at minus one, as expressed by the inequality in Equation Fifty-Six.",
+      "correspondence": "The eigenpair equation is for the unscaled generator on the whole complex matrix space. Dividing its eigenvalue by the positive rate sum gives an eigenvalue of the scaled generator, and the norm after adding one is its distance from the center.",
+      "definitions": "Use the canonical finite sum of dissipators with zero Hamiltonian, the trace inner product of the jumps and the real sum of the active rates.",
+      "hypotheses": "The target quantifies over positive finite matrix dimension, a finite traceless orthonormal jump family and nonnegative real rates of positive total. Zero entries can be omitted to recover positive active rates.",
+      "reviewer": "site-review-yQrjmKPY5Ez2I76Jp6rjPn6a9R3-MGP5lDDWmka8FJo",
+      "scope": "This records the whole finite dimensional canonical conjecture as a positive proposition and credits the four original authors. The other numbered conjectures use different scales.",
+      "source_statement": "The fourth section of the first arXiv version explicitly poses Conjecture One on page fourteen, using Equations Fifty-Eight and Fifty-Nine."
+    },
+    "dependencies": "The formulation uses Mathlib finite sums, complex scalars and matrix operations. It is sourced to Equations Six and Fifty-Six and the canonical form and scale in Equations Fifty-Eight and Fifty-Nine.",
+    "domains": "The indices encode finite matrix dimensions and finite jump counts. Rates are real, and jumps and eigenmatrices are complex square matrices.",
+    "nonvacuity": "In dimension two one can take the single jump with its sole nonzero entry one in row one and column two, and rate one. The diagonal unit in the first row and column is a nonzero eigenmatrix with eigenvalue zero.",
+    "preparer": "site-publication-41ac0c6fdea8c64293afc3728a3fca575cf9ec8f",
+    "reviewer": "site-review-yQrjmKPY5Ez2I76Jp6rjPn6a9R3-MGP5lDDWmka8FJo",
+    "source_sha256": "c7a7728012be97c383670619b34590018d97420d0bea6028609afd3ff8f7a43f",
+    "target_digest": "12b20b5de19b8ae7250b0872e4f7ea1e646878ed54a50027c1ef882d0ece57db"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dariusz Chruściński",
+      "Sergey Denisov",
+      "Wojciech Tarnowski",
+      "Karol Życzkowski"
+    ],
+    "locator": "Section Four, page fourteen, Conjecture One, using the canonical form and scale in Equations Fifty-Eight and Fifty-Nine. The closed-disk inequality is given on page thirteen in Equation Fifty-Six.",
+    "path": "README.md",
+    "prior_credit": "Dariusz Chruściński, Sergey Denisov, Wojciech Tarnowski, and Karol Życzkowski posed this conjecture in their 2025 preprint.",
+    "revision": "41ac0c6fdea8c64293afc3728a3fca575cf9ec8f",
+    "sha256": "c7a7728012be97c383670619b34590018d97420d0bea6028609afd3ff8f7a43f"
+  },
+  "source_digest": "c7a7728012be97c383670619b34590018d97420d0bea6028609afd3ff8f7a43f",
+  "sources": {
+    "README.md": {
+      "sha256": "c7a7728012be97c383670619b34590018d97420d0bea6028609afd3ff8f7a43f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (N m : ℕ) (gamma : Fin m → ℝ)\n    (jump : Fin m → Matrix (Fin N) (Fin N) ℂ),\n    0 < N →\n    (∀ k, 0 ≤ gamma k) →\n    (∀ k, Matrix.trace (jump k) = 0) →\n    (∀ j k, Matrix.trace (Matrix.conjTranspose (jump j) * jump k) =\n      (if j = k then 1 else 0)) →\n    let scale : ℝ := Finset.sum Finset.univ gamma\n    0 < scale →\n    let generator : Matrix (Fin N) (Fin N) ℂ → Matrix (Fin N) (Fin N) ℂ :=\n      fun X =>\n        Finset.sum Finset.univ (fun k : Fin m =>\n          let L := jump k\n          let Ldagger := Matrix.conjTranspose L\n          (gamma k : ℂ) •\n            (L * X * Ldagger - (1 / 2 : ℂ) •\n              (Ldagger * L * X + X * (Ldagger * L))))\n    ∀ (lam : ℂ) (X : Matrix (Fin N) (Fin N) ℂ),\n      X ≠ 0 → generator X = lam • X →\n        ‖1 + lam / (scale : ℂ)‖ ≤ 1\n",
+    "state": "preparing",
+    "target_digest": "12b20b5de19b8ae7250b0872e4f7ea1e646878ed54a50027c1ef882d0ece57db"
+  },
+  "target_id": "proposition"
+}

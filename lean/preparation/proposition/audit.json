@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty family has zero total rate and so cannot reach the eigenpair obligation. The explicit positive dimension guard removes dimension zero.",
+      "clause": "finite-data",
+      "conclusion": "The entire disk assertion is universal in the dimension and finite family rather than restricted to one dimension or basis.",
+      "definitions": "A square matrix with both indices in Fin N and complex entries is exactly an element of the full complex matrix space in Equation Six.",
+      "dependencies": "Natural numbers, finite index types, real rates and complex matrices come from Mathlib. The target uses no upstream research declaration.",
+      "hypotheses": "The premise on N restricts the dimension to positive integers, as in the finite dimensional system, while the number of jumps is finite.",
+      "nonvacuity": "The two by two matrix unit in row one and column two provides a legitimate single jump with rate one in the finite family.",
+      "quantifiers": "The target quantifies over every natural dimension and jump count, and then over both families indexed by the finite jump set.",
+      "scope_and_credit": "The domain is the finite dimensional purely dissipative GKLS setting of the four proposers, as specified before Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Individual rates can vanish. When every rate vanishes, the strict total rate premise rules out the instance before division.",
+      "clause": "nonnegative-rates",
+      "conclusion": "The premise restricts the generator to the nonnegative rate setting and introduces no claim for signed rates from other sections.",
+      "definitions": "The entries of the rate family are real numbers, and the order comparison is the usual order on the real numbers.",
+      "dependencies": "The check uses the real order and the fact that a summand multiplied by zero contributes zero. It requires no spectral theorem.",
+      "hypotheses": "Equation Six takes strictly positive active rates. Any zero entry allowed in Lean can be deleted while preserving the generator, scale and remaining orthonormality.",
+      "nonvacuity": "A rate of one, together with a normalized traceless jump, satisfies both this condition and the strict scale premise.",
+      "quantifiers": "The rate comparison is required separately for every member of the finite jump family, prior to selecting any eigenpair.",
+      "scope_and_credit": "The rate convention is from Equation Six and the canonical sum in Equation Fifty-Eight of the original arXiv preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one a traceless jump is zero, which cannot be normalized. The empty family remains excluded by positive total rate.",
+      "clause": "traceless-jumps",
+      "conclusion": "This is a condition on the canonical representation of the input generator and leaves the spectral inequality on the entire matrix space.",
+      "definitions": "Matrix.trace is the sum of the complex diagonal entries, which is the trace used in the canonical form.",
+      "dependencies": "Only the standard Mathlib trace operation on finite square matrices is used to express this hypothesis.",
+      "hypotheses": "The trace vanishes for every jump independently of the normalization and without any condition on the trace of an eigenmatrix.",
+      "nonvacuity": "The off-diagonal two by two matrix unit has zero diagonal and thus meets the trace condition with a positive norm.",
+      "quantifiers": "The trace condition is imposed on each jump matrix separately for every finite family and applies before the eigenpair is chosen.",
+      "scope_and_credit": "The trace condition appears immediately after Equation Fifty-Eight in the statement of the canonical form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a single jump only norm one is required. An orthonormal subfamily can be completed in the traceless space with zero rates assigned to extra jumps.",
+      "clause": "orthonormal-jumps",
+      "conclusion": "This condition fixes the normalization behind the sum of rates so that a free rescaling of the jumps cannot alter the meaning of the proposed scale.",
+      "definitions": "The trace of the conjugate transpose of the first jump multiplied by the second is the Hilbert–Schmidt inner product. The conditional returns the Kronecker delta.",
+      "dependencies": "The equality uses conjugate transpose, finite matrix multiplication, trace and decidable equality of the finite indices from Mathlib.",
+      "hypotheses": "Equal indices give squared norm one. Distinct indices give zero inner product, retaining canonical normalization of the jump representation.",
+      "nonvacuity": "The single off-diagonal matrix unit has squared Hilbert–Schmidt norm one and therefore is an example of an admissible family.",
+      "quantifiers": "The equation is universal in both jump indices, covering identical indices as well as every distinct pair.",
+      "scope_and_credit": "The trace and orthonormality following Equation Fifty-Eight belong to the original canonical setting cited in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero generator specified by an empty family or by all zero rates does not reach the rescaling claim because division by a zero scale has no source meaning.",
+      "clause": "positive-sum-scale",
+      "conclusion": "Equation Fifty-Nine gives exactly the denominator of the rescaled spectrum asserted in Conjecture One, using the sum of the canonical rates.",
+      "definitions": "The scale is the real sum over all jump indices. The conclusion includes it into the complex numbers to divide the complex eigenvalue.",
+      "dependencies": "The sum over the full finite index set is the only scale computation. Including the result into the complex numbers is standard scalar coercion.",
+      "hypotheses": "The real scale must be strictly positive. With nonnegative rates this means that the family has at least one positive rate, as required for the reciprocal.",
+      "nonvacuity": "One normalized off-diagonal two by two jump with rate one gives a scale equal to one, so the division premise is attainable.",
+      "quantifiers": "For each fixed family of rates the scale is determined before and independently of all eigenvalue and eigenmatrix choices.",
+      "scope_and_credit": "The denominator belongs to Conjecture One. The operator norm scale in Conjecture Two and the pure-state maximum in Conjecture Three are separate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero rate contributes a zero matrix, so deleting inactive jumps leaves the map unchanged on every matrix input.",
+      "clause": "dissipative-generator",
+      "conclusion": "These operations define the unscaled generator. The rate sum first enters the spectrum computation as the denominator in the final inequality.",
+      "definitions": "The generator multiplies the input on the left by the jump and on the right by its adjoint, then subtracts half the anticommutator with the adjoint times the jump.",
+      "dependencies": "This clause uses Mathlib matrix multiplication, conjugate transpose and complex scalar multiplication and expands the two anticommutator terms verbatim in substance.",
+      "hypotheses": "Each term uses the corresponding real rate included in the complex numbers. The Hamiltonian commutator is absent, as required for pure dissipation.",
+      "nonvacuity": "With a single off-diagonal two by two matrix unit the formula is defined on the whole matrix space and has, for example, a nonzero eigenmatrix at eigenvalue zero.",
+      "quantifiers": "For each fixed admissible jump family and each complex square matrix input, the formula sums one dissipative term per jump index.",
+      "scope_and_credit": "Equation Fifty-Eight is the generator in Conjecture One. Equation Six and page twelve clarify that the frozen setting has zero Hamiltonian.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The eigenvalue zero is included when there is a nonzero eigenmatrix. The zero matrix is excluded to prevent any complex scalar qualifying vacuously.",
+      "clause": "full-eigenpairs",
+      "conclusion": "Finite dimensional eigenpairs describe the spectrum. Division by the positive scale maps the eigenvalue to the corresponding one of the rescaled generator.",
+      "definitions": "The equality expresses the eigenmatrix equation using complex scalar multiplication. It refers to the full square matrix space and its zero matrix.",
+      "dependencies": "The pointwise matrix formula suffices to express spectrum membership by eigenpairs in finite dimensions, with no diagonalizability requirement.",
+      "hypotheses": "The matrix must be nonzero and satisfy the equality for the unscaled generator. There are no trace, rank, positivity or Hermiticity constraints on it.",
+      "nonvacuity": "For the single two by two jump in row one and column two, the diagonal unit in row and column one is a nonzero eigenmatrix at eigenvalue zero.",
+      "quantifiers": "Every complex eigenvalue and every complex matrix of the same dimension are bound universally after the generator has been fixed.",
+      "scope_and_credit": "Page thirteen names eigenmatrices and Equation Fifty-Six applies the disk criterion to every eigenvalue. Conjecture One uses the same spectral interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed everywhere on the boundary. The eigenvalue zero has shifted norm one for every permitted scale.",
+      "clause": "closed-disk",
+      "conclusion": "The non-strict upper bound of one gives the closed disk of radius one centered at minus one after scaling, in the affirmative direction of the conjecture.",
+      "definitions": "The complex norm of one plus the eigenvalue divided by the real scale included in the complex numbers is its distance from the disk center.",
+      "dependencies": "The complex norm and the arithmetic of the positive scale suffice to express Equation Fifty-Six. The formula for the optimal spectral scale is not a hypothesis.",
+      "hypotheses": "Positivity of the scale justifies the reciprocal, and the nonzero eigenmatrix equation is the condition for testing each eigenvalue.",
+      "nonvacuity": "The admissible two by two example with a zero eigenvalue attains equality while satisfying the scale and nonzero eigenmatrix premises.",
+      "quantifiers": "The bound is required for each eigenpair satisfying the preceding implications, uniformly in every admissible dimension and jump family.",
+      "scope_and_credit": "The four authors proposed the smaller disk in Conjecture One. Theorem Four point One separately reports a norm bound and does not supply this enclosure.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d2abdf18add39e8dedea3106e25383436543f8803e13087f2dc5d2991afa29d6",
+  "repository": "lean4human/L4H-20261211-084618-AE28-DissipatorSpectralDiskForSumOfJumpRates",
+  "reviewer_operation": "site-review-yQrjmKPY5Ez2I76Jp6rjPn6a9R3-MGP5lDDWmka8FJo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version names Conjecture One on page fourteen and uses the purely dissipative canonical form and the sum of its jump rates from Equations Fifty-Eight and Fifty-Nine. Page twelve specifies zero Hamiltonian, Equation Six gives positive active rates, and Equation Fifty-Six specifies the closed-disk criterion for every eigenvalue. The frozen statement preserves the finite complex matrix domain, universal jump data, trace and orthonormality, the nonzero scale needed for the reciprocal, and the full spectrum including zero via every nonzero eigenmatrix. Allowing inactive zero-rate entries preserves the same generator and scale. The theorem preceding the conjecture gives a weaker enclosure and the following examples cover particular families.",
+  "source_digest": "c7a7728012be97c383670619b34590018d97420d0bea6028609afd3ff8f7a43f",
+  "target_id": "proposition"
+}
