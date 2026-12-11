@@ -24,6 +24,30 @@
           "value": "该猜想为任意标准形式的有限维纯耗散生成元提出一个谱围限。缩放尺度由跃迁速率求和得到，无需求出生成元的特征值。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero rate contributes nothing. A zero total rate has no reciprocal for the proposed rescaling. The zero eigenvalue is included at equality, and the zero eigenmatrix is excluded.",
+        "correspondence": {
+          "conclusion": "The spectrum after division by the first scale belongs to the closed unit disk centered at minus one, as expressed by the inequality in Equation Fifty-Six.",
+          "correspondence": "The eigenpair equation is for the unscaled generator on the whole complex matrix space. Dividing its eigenvalue by the positive rate sum gives an eigenvalue of the scaled generator, and the norm after adding one is its distance from the center.",
+          "definitions": "Use the canonical finite sum of dissipators with zero Hamiltonian, the trace inner product of the jumps and the real sum of the active rates.",
+          "hypotheses": "The target quantifies over positive finite matrix dimension, a finite traceless orthonormal jump family and nonnegative real rates of positive total. Zero entries can be omitted to recover positive active rates.",
+          "reviewer": "site-review-yQrjmKPY5Ez2I76Jp6rjPn6a9R3-MGP5lDDWmka8FJo",
+          "scope": "This records the whole finite dimensional canonical conjecture as a positive proposition and credits the four original authors. The other numbered conjectures use different scales.",
+          "source_statement": "The fourth section of the first arXiv version explicitly poses Conjecture One on page fourteen, using Equations Fifty-Eight and Fifty-Nine."
+        },
+        "dependencies": "The formulation uses Mathlib finite sums, complex scalars and matrix operations. It is sourced to Equations Six and Fifty-Six and the canonical form and scale in Equations Fifty-Eight and Fifty-Nine.",
+        "domains": "The indices encode finite matrix dimensions and finite jump counts. Rates are real, and jumps and eigenmatrices are complex square matrices.",
+        "evidence": {
+          "audit_sha256": "a1f5d6c8d375228ce54ad2cb45d9da5498d706de622642e475901eaaca2352de",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d2abdf18add39e8dedea3106e25383436543f8803e13087f2dc5d2991afa29d6"
+        },
+        "nonvacuity": "In dimension two one can take the single jump with its sole nonzero entry one in row one and column two, and rate one. The diagonal unit in the first row and column is a nonzero eigenmatrix with eigenvalue zero.",
+        "preparer": "site-publication-41ac0c6fdea8c64293afc3728a3fca575cf9ec8f",
+        "reviewer": "site-review-yQrjmKPY5Ez2I76Jp6rjPn6a9R3-MGP5lDDWmka8FJo",
+        "source_sha256": "c7a7728012be97c383670619b34590018d97420d0bea6028609afd3ff8f7a43f",
+        "target_digest": "12b20b5de19b8ae7250b0872e4f7ea1e646878ed54a50027c1ef882d0ece57db"
+      },
       "source": {
         "authors": [
           "Dariusz Chruściński",
@@ -37,7 +61,7 @@
         "revision": "41ac0c6fdea8c64293afc3728a3fca575cf9ec8f",
         "sha256": "c7a7728012be97c383670619b34590018d97420d0bea6028609afd3ff8f7a43f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "12b20b5de19b8ae7250b0872e4f7ea1e646878ed54a50027c1ef882d0ece57db"
     }
   }
